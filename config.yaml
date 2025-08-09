@@ -1,0 +1,94 @@
+# UI校验器配置文件
+# 用于管理各种校验策略的参数
+
+# 模板匹配配置
+template_matching:
+  threshold: 0.8                    # 匹配阈值
+  max_features: 500                 # 最大特征点数量
+  method: "TM_CCOEFF_NORMED"        # 匹配方法
+
+# OCR文字识别配置
+ocr_text:
+  confidence_threshold: 0.7         # OCR置信度阈值
+  language: "chi_sim+eng"           # 识别语言
+  preprocess: true                  # 是否预处理图像
+  ignore_case: true                 # 是否忽略大小写
+  ignore_spaces: true               # 是否忽略空格
+
+# 颜色分析配置
+color_analysis:
+  tolerance: 30                     # 颜色容差
+  dominant_colors: 5                # 主要颜色数量
+  color_space: "HSV"                # 颜色空间
+
+# 边缘检测配置
+edge_detection:
+  threshold1: 50                    # 边缘检测阈值1
+  threshold2: 150                   # 边缘检测阈值2
+  similarity_threshold: 0.8         # 相似度阈值
+
+# 布局分析配置
+layout_analysis:
+  min_contour_area: 100             # 最小轮廓面积
+  max_contour_area: 10000           # 最大轮廓面积
+  similarity_threshold: 0.7         # 相似度阈值
+
+# 特征匹配配置
+feature_matching:
+  max_features: 1000                # 最大特征点数量
+  match_ratio: 0.75                 # 匹配比例
+  similarity_threshold: 0.8         # 相似度阈值
+
+# 感知哈希配置
+perceptual_hash:
+  hash_size: 8                      # 哈希大小
+  similarity_threshold: 0.9         # 相似度阈值
+
+# 区域校验配置
+region_based:
+  ignore_regions: []                # 忽略区域列表 [(x, y, w, h), ...]
+  similarity_threshold: 0.9         # 相似度阈值
+  use_ssim: true                    # 是否使用SSIM
+
+# 全局配置
+global:
+  timeout: 30                       # 超时时间（秒）
+  retry_count: 3                    # 重试次数
+  log_level: "INFO"                 # 日志级别
+  save_diff_images: true            # 是否保存差异图像
+  diff_image_path: "screenshots/diff"  # 差异图像保存路径
+
+# 特定场景配置
+scenarios:
+  # 登录页面配置
+  login_page:
+    strategies: ["template_matching", "ocr_text"]
+    template_matching:
+      threshold: 0.7
+    ocr_text:
+      confidence_threshold: 0.6
+    ignore_regions: [(0, 0, 100, 50)]  # 忽略时间显示区域
+
+  # 数据表格配置
+  data_table:
+    strategies: ["layout_analysis", "ocr_text"]
+    layout_analysis:
+      similarity_threshold: 0.8
+    ocr_text:
+      confidence_threshold: 0.8
+
+  # 图表配置
+  chart:
+    strategies: ["edge_detection", "color_analysis"]
+    edge_detection:
+      similarity_threshold: 0.7
+    color_analysis:
+      tolerance: 50
+
+  # 按钮配置
+  button:
+    strategies: ["template_matching", "color_analysis"]
+    template_matching:
+      threshold: 0.9
+    color_analysis:
+      tolerance: 20 
